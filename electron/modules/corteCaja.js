@@ -3,7 +3,7 @@ const { queryAll, queryGet, queryRun } = require('../database/db');
 const corteCajaModule = {
   existeCorteHoy(id_empleado) {
     const row = queryGet(
-      `SELECT id_corte FROM corte_caja WHERE id_empleado = ? AND fecha = date('now','localtime')`,
+      `SELECT id_corte FROM corte_caja WHERE id_empleado = ? AND date(hora_cierre) = date('now','localtime')`,
       [id_empleado]
     );
     return !!row;
@@ -14,7 +14,7 @@ const corteCajaModule = {
       SELECT m.modalidad, m.monto_pagado, m.id_membresia, s.nombre_completo, m.fecha_inicio
       FROM membresias m
       JOIN socios s ON s.id_socio = m.id_socio
-      WHERE m.id_empleado = ? AND date(m.fecha_inicio) = date('now','localtime')
+      WHERE m.id_empleado = ? AND COALESCE(m.fecha_pago, m.fecha_inicio) = date('now','localtime')
       ORDER BY m.id_membresia ASC
     `, [id_empleado]);
 
@@ -28,8 +28,8 @@ const corteCajaModule = {
     return { total_cobrado: total, num_pagos: pagos.length, desglose, pagos };
   },
 
-  realizarCorte(id_empleado) {
-    if (corteCajaModule.existeCorteHoy(id_empleado)) {
+  realizarCorte(id_empleado, forzar = false) {
+    if (!forzar && corteCajaModule.existeCorteHoy(id_empleado)) {
       return { success: false, error: 'Ya se realizó un corte hoy para este empleado' };
     }
     const resumen = corteCajaModule.calcularResumen(id_empleado);

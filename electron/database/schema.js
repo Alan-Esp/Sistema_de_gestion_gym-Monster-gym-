@@ -32,7 +32,8 @@ const createSchema = (db) => {
       descuento_aplicado  INTEGER NOT NULL DEFAULT 0,
       id_empleado         INTEGER,
       fecha_congelamiento TEXT,
-      fecha_max_descongelar TEXT
+      fecha_max_descongelar TEXT,
+      fecha_pago          TEXT    NOT NULL DEFAULT (date('now','localtime'))
     );
 
     CREATE TABLE IF NOT EXISTS visitas (
@@ -88,6 +89,16 @@ const createSchema = (db) => {
   `);
 };
 
+const runMigrations = (db) => {
+  // Agrega fecha_pago si no existe (bases de datos anteriores)
+  const info = db.exec("PRAGMA table_info(membresias)");
+  const cols = info[0] ? info[0].values.map(r => r[1]) : [];
+  if (!cols.includes('fecha_pago')) {
+    db._run(`ALTER TABLE membresias ADD COLUMN fecha_pago TEXT`);
+    db._run(`UPDATE membresias SET fecha_pago = fecha_inicio`);
+  }
+};
+
 const seedData = (db) => {
   const bcrypt = require('bcryptjs');
   const { queryGet, queryRun } = require('./db');
@@ -111,4 +122,4 @@ const seedData = (db) => {
   }
 };
 
-module.exports = { createSchema, seedData };
+module.exports = { createSchema, runMigrations, seedData };

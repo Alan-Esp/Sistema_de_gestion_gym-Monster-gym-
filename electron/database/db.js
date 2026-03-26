@@ -47,8 +47,9 @@ const initDb = async () => {
     return result;
   };
 
-  const { createSchema, seedData } = require('./schema');
+  const { createSchema, runMigrations, seedData } = require('./schema');
   createSchema(db);
+  runMigrations(db);
   seedData(db);
 
   console.log('[DB] Base de datos inicializada en:', dbPath);

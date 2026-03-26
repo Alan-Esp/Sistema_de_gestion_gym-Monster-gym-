@@ -57,13 +57,16 @@ const membresiasModule = {
       }
     }
 
+    const { format: fmt } = require('date-fns');
+    const fechaPago = fmt(new Date(), 'yyyy-MM-dd');
+
     const result = queryRun(`
       INSERT INTO membresias
         (id_socio, modalidad, monto_pagado, fecha_inicio, fecha_vencimiento,
-         estado, meses_consecutivos, descuento_aplicado, id_empleado)
-      VALUES (?, ?, ?, ?, ?, 'activa', ?, ?, ?)
+         estado, meses_consecutivos, descuento_aplicado, id_empleado, fecha_pago)
+      VALUES (?, ?, ?, ?, ?, 'activa', ?, ?, ?, ?)
     `, [id_socio, modalidad, monto_pagado, fechas.fecha_inicio, fechas.fecha_vencimiento,
-        meses_consecutivos, descuento_aplicado, id_empleado]);
+        meses_consecutivos, descuento_aplicado, id_empleado, fechaPago]);
 
     return {
       success: true,

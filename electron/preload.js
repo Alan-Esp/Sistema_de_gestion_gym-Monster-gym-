@@ -52,7 +52,7 @@ contextBridge.exposeInMainWorld('api', {
   corte: {
     existeHoy: (id) => ipcRenderer.invoke('corte:existeHoy', id),
     calcularResumen: (id) => ipcRenderer.invoke('corte:calcularResumen', id),
-    realizar: (id) => ipcRenderer.invoke('corte:realizar', id),
+    realizar: (data) => ipcRenderer.invoke('corte:realizar', data),
     getHistorico: () => ipcRenderer.invoke('corte:getHistorico'),
     getById: (id) => ipcRenderer.invoke('corte:getById', id)
   },

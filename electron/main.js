@@ -108,7 +108,7 @@ function setupIPC() {
   // ── Corte de Caja ──────────────────────────────────────────
   ipcMain.handle('corte:existeHoy',       (_, id) => corteCaja.existeCorteHoy(id));
   ipcMain.handle('corte:calcularResumen', (_, id) => corteCaja.calcularResumen(id));
-  ipcMain.handle('corte:realizar',        (_, id) => corteCaja.realizarCorte(id));
+  ipcMain.handle('corte:realizar',        (_, d) => corteCaja.realizarCorte(d.id_empleado, d.forzar || false));
   ipcMain.handle('corte:getHistorico',    ()      => corteCaja.getHistorico());
   ipcMain.handle('corte:getById',         (_, id) => corteCaja.getById(id));
 
