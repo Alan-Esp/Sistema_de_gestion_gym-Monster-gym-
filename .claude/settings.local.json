@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm create:*)",
+      "Bash(mkdir -p C:/Users/Alane/OneDrive/Documentos/monster_gym/src/components/ui)",
+      "Bash(mkdir -p C:/Users/Alane/OneDrive/Documentos/monster_gym/src/components/layout)",
+      "Bash(mkdir -p C:/Users/Alane/OneDrive/Documentos/monster_gym/src/pages/admin)",
+      "Bash(mkdir -p C:/Users/Alane/OneDrive/Documentos/monster_gym/src/hooks)",
+      "Bash(mkdir -p C:/Users/Alane/OneDrive/Documentos/monster_gym/src/utils)",
+      "Bash(npm install:*)",
+      "Bash(npx @electron/rebuild --version)",
+      "Bash(npx @electron/rebuild -f -w better-sqlite3)",
+      "Bash(node -e \"const e = require\\(''./node_modules/electron''\\); console.log\\(require\\(''fs''\\).readFileSync\\(require\\(''path''\\).join\\(require\\(''path''\\).dirname\\(e\\), ''version''\\), ''utf8''\\).trim\\(\\)\\)\")",
+      "Bash(cd:*)",
+      "Bash(2)",
+      "Bash(node -e \":*)",
+      "Bash(npx vite:*)",
+      "Bash(node -e \"require\\(''''./node_modules/electron''''\\)\")"
+    ]
+  }
+}
