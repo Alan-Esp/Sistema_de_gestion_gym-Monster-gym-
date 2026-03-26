@@ -43,7 +43,7 @@ export default function AccesoHuellaPage() {
         metodo_acceso: 'huella',
         id_empleado: empleado?.id_empleado
       })
-    } else if (estado === 'activa' && diasRestantes <= 3) {
+    } else if (estado === 'activa' && diasRestantes >= 0 && diasRestantes <= 3) {
       setEstado(ESTADOS.porVencer)
       await window.api.visitas.registrar({
         id_socio: s.id_socio,
@@ -100,7 +100,7 @@ export default function AccesoHuellaPage() {
 
     setSocio(completo)
 
-    if (estadoActual === 'activa') {
+    if (estadoActual === 'activa' && diasRestantes >= 0) {
       setEstado(diasRestantes <= 3 ? ESTADOS.porVencer : ESTADOS.ok)
       await window.api.visitas.registrar({
         id_socio: completo.id_socio,

@@ -4,7 +4,7 @@ import { useAuth } from '../context/AuthContext'
 import toast from 'react-hot-toast'
 import {
   ArrowLeft, CreditCard, Clock, User,
-  Phone, Calendar, Lock, Unlock, XCircle
+  Phone, Calendar, Lock, Unlock, XCircle, UserX
 } from 'lucide-react'
 
 function EstadoBadge({ estado, fechaVenc }) {
@@ -14,8 +14,10 @@ function EstadoBadge({ estado, fechaVenc }) {
     : 999
   if (estado === 'activa' && dias > 3)
     return <span className="badge badge-activa" style={{ fontSize: 14, padding: '6px 14px' }}>ACTIVA</span>
-  if (estado === 'activa' && dias <= 3)
+  if (estado === 'activa' && dias >= 0 && dias <= 3)
     return <span className="badge badge-amarillo" style={{ fontSize: 14, padding: '6px 14px' }}>POR VENCER</span>
+  if (estado === 'activa' && dias < 0)
+    return <span className="badge badge-vencida" style={{ fontSize: 14, padding: '6px 14px' }}>VENCIDA</span>
   if (estado === 'vencida')
     return <span className="badge badge-vencida" style={{ fontSize: 14, padding: '6px 14px' }}>VENCIDA</span>
   if (estado === 'congelada')
@@ -79,6 +81,16 @@ export default function SocioDetallePage() {
     if (!ok) return
     const r = await window.api.membresias.cancelar({ id_membresia: socio.id_membresia })
     if (r.success) { toast.success('Membresía cancelada'); loadData() }
+  }
+
+  const handleDarDeBaja = async () => {
+    const ok = window.confirm(`¿Dar de baja a ${socio.nombre_completo}?\n\nEl socio dejará de aparecer en las listas pero su historial de pagos y visitas se conserva.`)
+    if (!ok) return
+    const r = await window.api.socios.deactivate(socio.id_socio)
+    if (r.success) {
+      toast.success('Socio dado de baja')
+      navigate('/socios')
+    }
   }
 
   if (loading) return <div style={{ padding: 40, color: 'var(--text-muted)' }}>Cargando...</div>
@@ -165,6 +177,16 @@ export default function SocioDetallePage() {
                   </button>
                 )}
               </>
+            )}
+
+            {esAdmin && (
+              <button
+                className="btn btn-danger"
+                style={{ marginTop: 8, opacity: 0.7 }}
+                onClick={handleDarDeBaja}
+              >
+                <UserX size={15} /> Dar de baja
+              </button>
             )}
           </div>
         </div>

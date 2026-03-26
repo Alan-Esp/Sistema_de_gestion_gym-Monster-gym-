@@ -7,7 +7,7 @@ const membresiasModule = {
   calcularDescuento(id_socio) {
     const ultima = queryGet(`
       SELECT meses_consecutivos, modalidad FROM membresias
-      WHERE id_socio = ? ORDER BY fecha_inicio DESC LIMIT 1
+      WHERE id_socio = ? ORDER BY id_membresia DESC LIMIT 1
     `, [id_socio]);
 
     if (!ultima || ultima.modalidad !== 'mensual') return { aplica: false, monto: 0 };
@@ -31,7 +31,7 @@ const membresiasModule = {
 
     const ultima = queryGet(`
       SELECT meses_consecutivos, fecha_vencimiento, modalidad, descuento_aplicado
-      FROM membresias WHERE id_socio = ? ORDER BY fecha_inicio DESC LIMIT 1
+      FROM membresias WHERE id_socio = ? ORDER BY id_membresia DESC LIMIT 1
     `, [id_socio]);
 
     let meses_consecutivos = 0;
@@ -122,7 +122,7 @@ const membresiasModule = {
   actualizarEstadosVencidos() {
     queryRun(`
       UPDATE membresias SET estado = 'vencida'
-      WHERE estado = 'activa' AND fecha_vencimiento < date('now')
+      WHERE estado = 'activa' AND fecha_vencimiento < date('now','localtime')
     `);
   },
 

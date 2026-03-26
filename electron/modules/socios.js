@@ -13,7 +13,7 @@ const sociosModule = {
       LEFT JOIN membresias m ON m.id_membresia = (
         SELECT id_membresia FROM membresias
         WHERE id_socio = s.id_socio
-        ORDER BY fecha_inicio DESC LIMIT 1
+        ORDER BY id_membresia DESC LIMIT 1
       )
       WHERE s.activo = 1 AND (
         s.nombre_completo LIKE ? OR CAST(s.id_socio AS TEXT) LIKE ?
@@ -37,7 +37,7 @@ const sociosModule = {
       LEFT JOIN membresias m ON m.id_membresia = (
         SELECT id_membresia FROM membresias
         WHERE id_socio = s.id_socio
-        ORDER BY fecha_inicio DESC LIMIT 1
+        ORDER BY id_membresia DESC LIMIT 1
       )
       WHERE s.id_socio = ?
     `, [id_socio]);
@@ -54,7 +54,7 @@ const sociosModule = {
       LEFT JOIN membresias m ON m.id_membresia = (
         SELECT id_membresia FROM membresias
         WHERE id_socio = s.id_socio
-        ORDER BY fecha_inicio DESC LIMIT 1
+        ORDER BY id_membresia DESC LIMIT 1
       )
       WHERE s.activo = 1
       ORDER BY s.nombre_completo
@@ -96,7 +96,7 @@ const sociosModule = {
       JOIN membresias m ON m.id_membresia = (
         SELECT id_membresia FROM membresias
         WHERE id_socio = s.id_socio
-        ORDER BY fecha_inicio DESC LIMIT 1
+        ORDER BY id_membresia DESC LIMIT 1
       )
       WHERE s.activo = 1
         AND m.estado IN ('activa','congelada')

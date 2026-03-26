@@ -21,7 +21,8 @@ contextBridge.exposeInMainWorld('api', {
     create: (data) => ipcRenderer.invoke('socios:create', data),
     update: (data) => ipcRenderer.invoke('socios:update', data),
     saveHuella: (data) => ipcRenderer.invoke('socios:saveHuella', data),
-    getAlertasVencimiento: () => ipcRenderer.invoke('socios:getAlertasVencimiento')
+    getAlertasVencimiento: () => ipcRenderer.invoke('socios:getAlertasVencimiento'),
+    deactivate: (id) => ipcRenderer.invoke('socios:deactivate', id)
   },
 
   // Membresías y Precios

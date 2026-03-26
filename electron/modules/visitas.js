@@ -14,13 +14,13 @@ const visitasModule = {
       SELECT v.*, s.nombre_completo
       FROM visitas v
       JOIN socios s ON s.id_socio = v.id_socio
-      WHERE date(v.fecha_hora) = date('now')
+      WHERE date(v.fecha_hora) = date('now','localtime')
       ORDER BY v.fecha_hora DESC
     `);
   },
 
   getContadorDia() {
-    const row = queryGet(`SELECT COUNT(*) AS total FROM visitas WHERE date(fecha_hora) = date('now')`);
+    const row = queryGet(`SELECT COUNT(*) AS total FROM visitas WHERE date(fecha_hora) = date('now','localtime')`);
     return row ? row.total : 0;
   },
 
@@ -35,7 +35,7 @@ const visitasModule = {
     const row = queryGet(`
       SELECT COUNT(*) AS total FROM visitas
       WHERE id_socio = ?
-        AND strftime('%Y-%m', fecha_hora) = strftime('%Y-%m', 'now')
+        AND strftime('%Y-%m', fecha_hora) = strftime('%Y-%m', 'now', 'localtime')
     `, [id_socio]);
     return row ? row.total : 0;
   },

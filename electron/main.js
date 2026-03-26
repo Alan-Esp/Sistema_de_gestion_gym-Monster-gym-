@@ -84,6 +84,7 @@ function setupIPC() {
   ipcMain.handle('socios:update',                (_, d)  => socios.update(d));
   ipcMain.handle('socios:saveHuella',            (_, d)  => socios.saveHuella(d.id_socio, Buffer.from(d.template, 'base64')));
   ipcMain.handle('socios:getAlertasVencimiento', ()      => socios.getAlertasVencimiento());
+  ipcMain.handle('socios:deactivate',            (_, id) => socios.deactivate(id));
 
   // ── Membresías ─────────────────────────────────────────────
   ipcMain.handle('membresias:registrarPago',      (_, d)  => membresias.registrarPago(d));

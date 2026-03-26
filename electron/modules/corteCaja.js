@@ -14,7 +14,7 @@ const corteCajaModule = {
       SELECT m.modalidad, m.monto_pagado, m.id_membresia, s.nombre_completo, m.fecha_inicio
       FROM membresias m
       JOIN socios s ON s.id_socio = m.id_socio
-      WHERE m.id_empleado = ? AND date(m.fecha_inicio) = date('now')
+      WHERE m.id_empleado = ? AND date(m.fecha_inicio) = date('now','localtime')
       ORDER BY m.id_membresia ASC
     `, [id_empleado]);
 
