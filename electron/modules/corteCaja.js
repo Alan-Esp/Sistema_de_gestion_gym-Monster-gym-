@@ -3,7 +3,7 @@ const { queryAll, queryGet, queryRun } = require('../database/db');
 const corteCajaModule = {
   existeCorteHoy(id_empleado) {
     const row = queryGet(
-      `SELECT id_corte FROM corte_caja WHERE id_empleado = ? AND fecha = date('now')`,
+      `SELECT id_corte FROM corte_caja WHERE id_empleado = ? AND fecha = date('now','localtime')`,
       [id_empleado]
     );
     return !!row;
@@ -36,7 +36,8 @@ const corteCajaModule = {
     const detalleJson = JSON.stringify({ desglose: resumen.desglose, pagos: resumen.pagos });
 
     const result = queryRun(
-      'INSERT INTO corte_caja (id_empleado, total_cobrado, num_pagos, detalle_json) VALUES (?, ?, ?, ?)',
+      `INSERT INTO corte_caja (id_empleado, total_cobrado, num_pagos, detalle_json, fecha)
+       VALUES (?, ?, ?, ?, date('now','localtime'))`,
       [id_empleado, resumen.total_cobrado, resumen.num_pagos, detalleJson]
     );
 
